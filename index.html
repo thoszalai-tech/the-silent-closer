@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der stille Verkäufer</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070A; --surface:#100F12; --surface-2:#17161A;
+  --text:#F4F1EA; --text-2:#BDB6A8; --muted:#837C70;
+  --gold:#C9A24A; --gold-hi:#DBB962; --gold-deep:#6E5520;
+  --gold-soft:rgba(201,162,74,0.13); --gold-ring:rgba(201,162,74,0.42);
+  --border:rgba(244,241,234,0.08); --border-gold:rgba(201,162,74,0.24);
+  --font-ui:'Space Grotesk',system-ui,-apple-system,Segoe UI,sans-serif;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --maxw:1120px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-ui); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1100px 620px at 78% -8%, rgba(201,162,74,0.14), transparent 60%),
+    radial-gradient(900px 700px at 8% 108%, rgba(110,85,32,0.10), transparent 60%);
+}
+::selection{background:var(--gold-soft); color:#fff;}
+a{color:var(--gold); text-decoration:none;}
+
+/* Scroll-Fortschritt */
+#progress{position:fixed; top:0; left:0; height:2px; width:0%; z-index:100;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi)); box-shadow:0 0 12px rgba(201,162,74,.6);}
+
+/* Header */
+header{position:sticky; top:0; z-index:60; backdrop-filter:blur(14px);
+  background:rgba(8,7,10,0.72); border-bottom:1px solid var(--border);}
+.nav{max-width:var(--maxw); margin:0 auto; padding:14px 26px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;}
+.brand{display:flex; align-items:center; gap:11px; font-family:var(--font-display);
+  font-weight:700; font-size:20px; letter-spacing:.01em; white-space:nowrap;}
+.brand .mark{width:30px; height:30px; flex:none;}
+.nav-right{display:flex; align-items:center; gap:12px;}
+.langs{display:flex; background:var(--surface-2); border:1px solid var(--border);
+  border-radius:999px; padding:3px;}
+.lang-btn{border:0; background:transparent; color:var(--muted); cursor:pointer;
+  font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:.08em;
+  padding:6px 11px; border-radius:999px; transition:all .2s;}
+.lang-btn:hover{color:var(--text-2);}
+.lang-btn.active{background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#0C0A05;}
+.share-btn{display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  border:1px solid var(--border-gold); background:transparent; color:var(--gold);
+  font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:.06em;
+  padding:8px 14px; border-radius:999px; transition:all .2s;}
+.share-btn:hover{background:var(--gold-soft);}
+.share-btn svg{width:14px; height:14px;}
+
+/* Layout */
+main{position:relative; z-index:1;}
+section{max-width:var(--maxw); margin:0 auto; padding:88px 26px;}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; font-family:var(--font-mono);
+  font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold);}
+.eyebrow::before{content:""; width:26px; height:1px; background:linear-gradient(90deg,transparent,var(--gold));}
+h1,h2,h3{font-family:var(--font-display); font-weight:700; letter-spacing:-.01em; line-height:1.05; margin:0;}
+h2{font-size:clamp(30px,5vw,50px); margin:16px 0 22px;}
+h3{font-size:24px;}
+p{color:var(--text-2); margin:0 0 16px;}
+.lead{font-size:19px; color:var(--text-2); max-width:60ch;}
+.gold{background:linear-gradient(120deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+.rule{height:1px; max-width:var(--maxw); margin:0 auto;
+  background:linear-gradient(90deg,transparent,var(--border-gold),transparent);}
+
+/* Hero */
+.hero{padding-top:64px; padding-bottom:64px; display:grid; grid-template-columns:1.05fr .95fr;
+  gap:48px; align-items:center; min-height:74vh;}
+.badge{display:inline-flex; align-items:center; gap:9px; font-family:var(--font-mono);
+  font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+  border:1px solid var(--border-gold); border-radius:999px; padding:7px 14px; background:var(--gold-soft);}
+.badge .dot{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold);}
+.hero h1{font-size:clamp(46px,7.4vw,86px); margin:22px 0 20px;}
+.hero .sub{font-size:21px; color:var(--text); max-width:42ch; margin-bottom:18px; line-height:1.45;}
+.hero .lead{font-size:17px; margin-bottom:30px;}
+.cta-row{display:flex; flex-wrap:wrap; gap:14px; align-items:center;}
+.btn{display:inline-flex; align-items:center; gap:9px; cursor:pointer; border:0;
+  font-family:var(--font-ui); font-size:15px; font-weight:600; padding:14px 24px; border-radius:999px;
+  transition:transform .2s, box-shadow .2s;}
+.btn-primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#0C0A05;
+  box-shadow:0 8px 26px rgba(201,162,74,.28);}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 34px rgba(201,162,74,.4);}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+.chip{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--text-2);
+  border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:8px 14px;}
+.chip b{color:var(--gold);}
+.hero-art{display:flex; justify-content:center;}
+.hero-art svg{width:100%; max-width:460px; height:auto; filter:drop-shadow(0 18px 50px rgba(0,0,0,.5));}
+
+/* Cards */
+.cards{display:grid; gap:20px;}
+.cards.c3{grid-template-columns:repeat(3,1fr);}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px;
+  transition:transform .3s, border-color .3s, box-shadow .3s;}
+.card:hover{transform:translateY(-4px); border-color:var(--border-gold); box-shadow:0 18px 40px rgba(0,0,0,.4);}
+.card .ic{width:44px; height:44px; margin-bottom:16px; color:var(--gold);}
+.card h3{font-size:22px; margin-bottom:10px;}
+.card p{font-size:15px; margin:0;}
+.foot-note{margin-top:26px; font-size:16px; color:var(--muted); font-style:italic;}
+
+/* Pillars / split */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+.split.rev .art{order:-1;}
+.art{display:flex; justify-content:center;}
+.art svg{width:100%; max-width:400px; height:auto;}
+.blist{list-style:none; padding:0; margin:22px 0 0;}
+.blist li{position:relative; padding:0 0 16px 30px; color:var(--text-2); font-size:15.5px;}
+.blist li::before{content:""; position:absolute; left:2px; top:9px; width:9px; height:9px;
+  border-radius:2px; background:linear-gradient(135deg,var(--gold-hi),var(--gold-deep)); transform:rotate(45deg);}
+.blist li b{color:var(--text);}
+
+/* Callout (Soll-Ist) */
+.callout{background:linear-gradient(150deg,rgba(201,162,74,.10),rgba(23,22,26,.6));
+  border:1px solid var(--border-gold); border-radius:18px; padding:30px 32px; margin-top:8px;}
+.callout .label{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);}
+.callout h3{font-size:26px; margin:8px 0 12px;}
+.callout p{font-size:16px; color:var(--text-2); margin:0;}
+
+/* Flow */
+.flow{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:34px; counter-reset:step;}
+.step{position:relative; background:var(--surface); border:1px solid var(--border);
+  border-radius:14px; padding:22px 18px;}
+.step .n{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-weight:600; color:#0C0A05; margin-bottom:14px;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold)); box-shadow:0 0 0 4px var(--gold-soft);}
+.step p{font-size:14px; margin:0; color:var(--text-2);}
+.step:not(:last-child)::after{content:""; position:absolute; top:40px; right:-9px; width:18px; height:1px;
+  background:var(--border-gold); z-index:2;}
+
+/* Table */
+.tablewrap{margin-top:30px; border:1px solid var(--border); border-radius:16px; overflow:hidden;}
+table{width:100%; border-collapse:collapse; font-size:15px;}
+th,td{text-align:left; padding:15px 18px; border-bottom:1px solid var(--border);}
+thead th{font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); background:var(--surface-2);}
+thead th:last-child{color:var(--gold);}
+tbody td:first-child{color:var(--text); font-weight:600;}
+tbody td:nth-child(2){color:var(--muted);}
+tbody td:last-child{color:var(--text-2); background:rgba(201,162,74,.05); border-left:1px solid var(--border-gold);}
+tbody tr:last-child td{border-bottom:0;}
+
+/* Big statement blocks */
+.statement{text-align:center; max-width:820px; margin:0 auto;}
+.statement h2{margin-top:16px;}
+.statement .lead{margin:0 auto;}
+.next-kicker{margin-top:22px; font-family:var(--font-display); font-size:clamp(22px,3.4vw,32px);
+  line-height:1.25; color:var(--text);}
+
+/* Footer */
+footer{max-width:var(--maxw); margin:0 auto; padding:56px 26px 72px; text-align:center;}
+footer .disc{font-size:14px; color:var(--muted); max-width:70ch; margin:0 auto 22px;}
+footer .small{font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep);}
+.foot-mark{width:34px; height:34px; margin:0 auto 20px; color:var(--gold); opacity:.8;}
+
+/* Reveal */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1);}
+.reveal.in{opacity:1; transform:none;}
+
+/* Toast */
+#toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--surface-2); border:1px solid var(--border-gold); color:var(--text);
+  padding:11px 20px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:all .3s; z-index:120;}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr; text-align:center; min-height:auto; padding-top:36px;}
+  .hero .sub,.hero .lead{max-width:none;} .hero-art{order:-1;}
+  .cards.c3{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr; gap:26px;} .split.rev .art{order:0;}
+  .chips,.cta-row,.eyebrow{justify-content:center;}
+  .flow{grid-template-columns:1fr 1fr;} .step::after{display:none;}
+  section{padding:64px 22px;}
+}
+@media(max-width:560px){ .flow{grid-template-columns:1fr;} .brand span{display:none;} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="#C9A24A" stroke-width="1.4"/>
+        <path d="M13 25c2.5-9 11.5-9 14 0" stroke="#DBB962" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="20" cy="15" r="3.4" fill="#C9A24A"/>
+      </svg>
+      <span data-i18n="nav.brand">Der stille Verkäufer</span>
+    </div>
+    <div class="nav-right">
+      <div class="langs" role="group" aria-label="Sprache">
+        <button class="lang-btn active" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ro">RO</button>
+      </div>
+      <button class="share-btn" onclick="doShare()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span data-i18n="nav.share">Teilen</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span><span data-i18n="hero.badge">Weltneuheit</span></span>
+      <h1><span data-i18n="hero.title">Der stille Verkäufer</span></h1>
+      <p class="sub" data-i18n="hero.sub"></p>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="document.getElementById('problem').scrollIntoView()">
+          <span data-i18n="hero.cta">So funktioniert es</span> →
+        </button>
+      </div>
+      <div class="chips">
+        <span class="chip" data-i18n="hero.chip1"></span>
+        <span class="chip" data-i18n="hero.chip2"></span>
+        <span class="chip" data-i18n="hero.chip3"></span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 460 430" fill="none">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#C9A24A" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#C9A24A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F0D07A"/><stop offset="52%" stop-color="#C9A24A"/><stop offset="100%" stop-color="#8a6c2a"/>
+          </linearGradient>
+          <!-- reusable elegant silhouette -->
+          <symbol id="lady" viewBox="0 0 160 340">
+            <circle cx="80" cy="36" r="8" fill="url(#gg)"/>
+            <circle cx="80" cy="56" r="16" fill="url(#gg)"/>
+            <rect x="74" y="66" width="12" height="16" fill="url(#gg)"/>
+            <path d="M60,86 L44,66 L66,44" stroke="url(#gg)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100,86 L116,66 L94,44" stroke="url(#gg)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58,84 C56,112 62,130 66,150 C68,162 54,170 52,188 C50,212 58,238 60,266 C61,288 59,306 58,320 L70,320 C72,300 74,250 79,210 C79.5,208 80.5,208 81,210 C86,250 88,300 90,320 L102,320 C101,306 99,288 100,266 C102,238 110,212 108,188 C106,170 92,162 94,150 C98,130 104,112 102,84 C96,80 88,80 80,80 C72,80 64,80 58,84 Z" fill="url(#gg)"/>
+            <path d="M80,148 C81,164 81,182 80,198" stroke="#7a5f26" stroke-width="1.6" fill="none" opacity=".55"/>
+          </symbol>
+          <!-- reusable lips -->
+          <symbol id="lips" viewBox="0 0 60 34">
+            <path d="M4,13 C12,4 22,4 30,10 C38,4 48,4 56,13 C46,10 40,11 30,13 C20,11 14,10 4,13 Z" fill="url(#gg)"/>
+            <path d="M4,13 C14,27 46,27 56,13 C46,17 14,17 4,13 Z" fill="url(#gg)"/>
+            <path d="M4,13 C20,15 40,15 56,13" stroke="#0C0A05" stroke-width="1" fill="none" opacity=".6"/>
+          </symbol>
+        </defs>
+        <circle cx="230" cy="205" r="200" fill="url(#glow)"/>
+        <ellipse cx="230" cy="212" rx="152" ry="176" stroke="#2a2620" stroke-width="1"/>
+        <ellipse cx="230" cy="212" rx="112" ry="134" stroke="#221f1a" stroke-width="1"/>
+        <!-- spokes to the centre -->
+        <g stroke="url(#gg)" stroke-width="1.2" opacity="0.65">
+          <line x1="230" y1="205" x2="72" y2="112"/>
+          <line x1="230" y1="205" x2="388" y2="112"/>
+          <line x1="230" y1="205" x2="72" y2="322"/>
+          <line x1="230" y1="205" x2="388" y2="322"/>
+        </g>
+        <!-- number nodes -->
+        <g fill="#100F12" stroke="#C9A24A" stroke-width="1.3">
+          <g transform="translate(60,94)"><rect width="22" height="34" rx="5"/><line x1="7" y1="7" x2="15" y2="7" stroke-width="1"/></g>
+          <g transform="translate(378,94)"><rect width="22" height="34" rx="5"/><line x1="7" y1="7" x2="15" y2="7" stroke-width="1"/></g>
+          <g transform="translate(60,304)"><rect width="22" height="34" rx="5"/><line x1="7" y1="7" x2="15" y2="7" stroke-width="1"/></g>
+          <g transform="translate(378,304)"><rect width="22" height="34" rx="5"/><line x1="7" y1="7" x2="15" y2="7" stroke-width="1"/></g>
+        </g>
+        <!-- pulsing halo -->
+        <circle cx="230" cy="212" r="118" stroke="#C9A24A" stroke-width="1" opacity=".22">
+          <animate attributeName="r" values="118;140;118" dur="4.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.22;0;0.22" dur="4.2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- elegant silhouette centrepiece -->
+        <use href="#lady" width="160" height="340" transform="translate(150,52) scale(1.05)"/>
+        <!-- lips accent -->
+        <use href="#lips" width="52" height="30" transform="translate(330,92) rotate(-12)" opacity=".9"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- VISION -->
+  <section class="vision reveal">
+    <span class="eyebrow" data-i18n="vision.eyebrow"></span>
+    <h2><span data-i18n="vision.title"></span></h2>
+    <p class="lead" data-i18n="vision.body"></p>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="reveal">
+    <span class="eyebrow" data-i18n="problem.eyebrow"></span>
+    <h2><span data-i18n="problem.title"></span></h2>
+    <div class="cards c3">
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <h3 data-i18n="problem.c1t"></h3><p data-i18n="problem.c1b"></p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.7 10.7 0 0 1 12 19.5C5 19.5 1.5 12 1.5 12a19.6 19.6 0 0 1 5.1-6M9.9 4.7A9.8 9.8 0 0 1 12 4.5c7 0 10.5 7.5 10.5 7.5a19.7 19.7 0 0 1-2.6 3.8M1.5 1.5l21 21"/></svg>
+        <h3 data-i18n="problem.c2t"></h3><p data-i18n="problem.c2b"></p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+        <h3 data-i18n="problem.c3t"></h3><p data-i18n="problem.c3b"></p>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="problem.foot"></p>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ANSWER -->
+  <section class="reveal">
+    <span class="eyebrow" data-i18n="answer.eyebrow"></span>
+    <h2><span data-i18n="answer.title"></span></h2>
+    <p class="lead" data-i18n="answer.body"></p>
+    <div class="callout" style="margin-top:28px">
+      <p data-i18n="answer.badge" style="font-size:17px;color:var(--text)"></p>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="reveal">
+    <div style="text-align:center; max-width:760px; margin:0 auto 40px">
+      <span class="eyebrow" data-i18n="pillars.eyebrow"></span>
+      <h2><span class="gold" data-i18n="pillars.title"></span></h2>
+      <p class="lead" style="margin:0 auto" data-i18n="pillars.intro"></p>
+    </div>
+
+    <!-- Kontrolle -->
+    <div class="split">
+      <div>
+        <h3 style="font-size:30px" data-i18n="ctrl.title"></h3>
+        <ul class="blist">
+          <li data-i18n="ctrl.b1"></li>
+          <li data-i18n="ctrl.b3"></li>
+          <li data-i18n="ctrl.b4"></li>
+          <li data-i18n="ctrl.b5"></li>
+        </ul>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 300 300" fill="none">
+          <circle cx="150" cy="150" r="96" stroke="#2a2620" stroke-width="1"/>
+          <path id="loop" d="M150 54 A96 96 0 0 1 246 150" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M246 150 A96 96 0 0 1 150 246" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M150 246 A96 96 0 0 1 54 150" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M54 150 A96 96 0 0 1 150 54" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- nodes -->
+          <g>
+            <circle cx="150" cy="54" r="24" fill="#141210" stroke="#C9A24A" stroke-width="1.4"/>
+            <rect x="142" y="46" width="16" height="16" rx="3" fill="none" stroke="#DBB962" stroke-width="1.4"/><line x1="142" y1="51" x2="158" y2="51" stroke="#DBB962" stroke-width="1.4"/>
+            <circle cx="246" cy="150" r="24" fill="#141210" stroke="#C9A24A" stroke-width="1.4"/>
+            <text x="246" y="156" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="22" fill="#DBB962">€</text>
+            <circle cx="150" cy="246" r="24" fill="#141210" stroke="#C9A24A" stroke-width="1.4"/>
+            <path d="M143 248l4 4 8-8" stroke="#DBB962" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="54" cy="150" r="24" fill="#141210" stroke="#C9A24A" stroke-width="1.4"/>
+            <g stroke="#DBB962" stroke-width="1.6" stroke-linecap="round"><line x1="48" y1="156" x2="48" y2="150"/><line x1="54" y1="156" x2="54" y2="146"/><line x1="60" y1="156" x2="60" y2="152"/></g>
+          </g>
+          <circle cx="150" cy="150" r="10" fill="url(#gg)"><animate attributeName="opacity" values="1;.4;1" dur="2.4s" repeatCount="indefinite"/></circle>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Soll-Ist Callout -->
+    <div class="callout reveal">
+      <span class="label" data-i18n="sollist.label"></span>
+      <h3><span class="gold" data-i18n="sollist.title"></span></h3>
+      <p data-i18n="sollist.body"></p>
+    </div>
+
+    <!-- Kommunikation -->
+    <div class="split rev" style="margin-top:56px">
+      <div>
+        <h3 style="font-size:30px" data-i18n="comm.title"></h3>
+        <ul class="blist">
+          <li data-i18n="comm.b1"></li>
+          <li data-i18n="comm.b2"></li>
+          <li data-i18n="comm.b3"></li>
+        </ul>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 300 280" fill="none">
+          <rect x="70" y="30" width="150" height="60" rx="14" fill="#141210" stroke="#C9A24A" stroke-width="1.4"/>
+          <line x1="88" y1="52" x2="150" y2="52" stroke="#BDB6A8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="88" y1="66" x2="128" y2="66" stroke="#6b665c" stroke-width="2" stroke-linecap="round"/>
+          <rect x="110" y="115" width="150" height="60" rx="14" fill="#1c1913" stroke="url(#gg)" stroke-width="1.6"/>
+          <line x1="128" y1="137" x2="196" y2="137" stroke="#DBB962" stroke-width="2" stroke-linecap="round"/>
+          <line x1="128" y1="151" x2="168" y2="151" stroke="#a98a3f" stroke-width="2" stroke-linecap="round"/>
+          <rect x="70" y="200" width="150" height="50" rx="14" fill="#141210" stroke="#C9A24A" stroke-width="1.4"/>
+          <line x1="88" y1="222" x2="150" y2="222" stroke="#BDB6A8" stroke-width="2" stroke-linecap="round"/>
+          <!-- clock badge -->
+          <circle cx="238" cy="52" r="26" fill="#0C0A05" stroke="url(#gg)" stroke-width="2"/>
+          <text x="238" y="49" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#DBB962">24</text>
+          <line x1="222" y1="60" x2="254" y2="60" stroke="#6E5520" stroke-width="1"/>
+          <text x="238" y="73" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#DBB962">7</text>
+        </svg>
+      </div>
+    </div>
+
+    <p class="foot-note" style="text-align:center" data-i18n="pillars.foot2"></p>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- LADIES -->
+  <section class="reveal">
+    <div class="split">
+      <div class="art">
+        <svg viewBox="0 0 320 300" fill="none">
+          <ellipse cx="70" cy="160" rx="90" ry="120" fill="url(#glow)"/>
+          <!-- silhouette -->
+          <use href="#lady" width="160" height="340" transform="translate(-8,20) scale(0.76)"/>
+          <!-- calendar card -->
+          <rect x="150" y="62" width="150" height="156" rx="14" fill="#100F12" stroke="#C9A24A" stroke-width="1.4"/>
+          <rect x="150" y="62" width="150" height="30" rx="14" fill="#1c1913"/>
+          <circle cx="168" cy="77" r="4" fill="#DBB962"/><circle cx="182" cy="77" r="4" fill="#6E5520"/>
+          <text x="288" y="81" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="9" fill="#C9A24A">•••</text>
+          <g>
+            <rect x="162" y="104" width="38" height="28" rx="5" fill="url(#gg)"/>
+            <rect x="206" y="104" width="38" height="28" rx="5" fill="none" stroke="#C9A24A" stroke-width="1.3"/>
+            <rect x="250" y="104" width="38" height="28" rx="5" fill="#17161A" stroke="#2a2620"/>
+            <rect x="162" y="140" width="38" height="28" rx="5" fill="none" stroke="#C9A24A" stroke-width="1.3"/>
+            <rect x="206" y="140" width="38" height="28" rx="5" fill="url(#gg)"/>
+            <rect x="250" y="140" width="38" height="28" rx="5" fill="url(#gg)"/>
+            <rect x="162" y="176" width="38" height="28" rx="5" fill="#17161A" stroke="#2a2620"/>
+            <rect x="206" y="176" width="38" height="28" rx="5" fill="none" stroke="#3a352c"/>
+            <g stroke="#6b665c" stroke-width="1.4"><line x1="212" y1="182" x2="238" y2="198"/><line x1="238" y1="182" x2="212" y2="198"/></g>
+            <rect x="250" y="176" width="38" height="28" rx="5" fill="none" stroke="#C9A24A" stroke-width="1.3"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow" data-i18n="ladies.eyebrow"></span>
+        <h2 style="font-size:clamp(28px,4vw,42px)"><span data-i18n="ladies.title"></span></h2>
+        <ul class="blist">
+          <li data-i18n="ladies.b1"></li>
+          <li data-i18n="ladies.b2"></li>
+          <li data-i18n="ladies.b3"></li>
+        </ul>
+        <p class="foot-note" data-i18n="ladies.foot"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER -->
+  <section class="reveal">
+    <div style="text-align:center; max-width:760px; margin:0 auto 30px">
+      <span class="eyebrow" data-i18n="customer.eyebrow"></span>
+      <h2><span data-i18n="customer.title"></span></h2>
+    </div>
+    <div class="cards c3">
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+        <h3 style="font-size:20px" data-i18n="customer.b1t"></h3><p data-i18n="customer.b1"></p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5A2.5 2.5 0 0 0 12 8c-1.4 0-2.5.9-2.5 2s1.1 2 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2a2.5 2.5 0 0 1-2.5-1.5M12 6.5v11"/></svg>
+        <h3 style="font-size:20px" data-i18n="customer.b2t"></h3><p data-i18n="customer.b2"></p>
+      </div>
+      <div class="card">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <h3 style="font-size:20px" data-i18n="customer.b3t"></h3><p data-i18n="customer.b3"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- FLOW -->
+  <section class="reveal">
+    <span class="eyebrow" data-i18n="flow.eyebrow"></span>
+    <h2><span data-i18n="flow.title"></span></h2>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><p data-i18n="flow.s1"></p></div>
+      <div class="step"><div class="n">2</div><p data-i18n="flow.s2"></p></div>
+      <div class="step"><div class="n">3</div><p data-i18n="flow.s3"></p></div>
+      <div class="step"><div class="n">4</div><p data-i18n="flow.s4"></p></div>
+      <div class="step"><div class="n">5</div><p data-i18n="flow.s5"></p></div>
+    </div>
+    <p class="foot-note" data-i18n="flow.foot"></p>
+  </section>
+
+  <!-- BUSINESS CASE -->
+  <section class="reveal">
+    <span class="eyebrow" data-i18n="biz.eyebrow"></span>
+    <h2><span data-i18n="biz.title"></span></h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th data-i18n="biz.head1"></th><th data-i18n="biz.head2"></th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="biz.r1a"></td><td data-i18n="biz.r1b"></td><td data-i18n="biz.r1c"></td></tr>
+          <tr><td data-i18n="biz.r2a"></td><td data-i18n="biz.r2b"></td><td data-i18n="biz.r2c"></td></tr>
+          <tr><td data-i18n="biz.r3a"></td><td data-i18n="biz.r3b"></td><td data-i18n="biz.r3c"></td></tr>
+          <tr><td data-i18n="biz.r4a"></td><td data-i18n="biz.r4b"></td><td data-i18n="biz.r4c"></td></tr>
+          <tr><td data-i18n="biz.r5a"></td><td data-i18n="biz.r5b"></td><td data-i18n="biz.r5c"></td></tr>
+          <tr><td data-i18n="biz.r6a"></td><td data-i18n="biz.r6b"></td><td data-i18n="biz.r6c"></td></tr>
+          <tr><td data-i18n="biz.r7a"></td><td data-i18n="biz.r7b"></td><td data-i18n="biz.r7c"></td></tr>
+          <tr><td data-i18n="biz.r8a"></td><td data-i18n="biz.r8b"></td><td data-i18n="biz.r8c"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- SCALING -->
+  <section class="reveal">
+    <div class="split rev">
+      <div class="art">
+        <svg viewBox="0 0 320 240" fill="none">
+          <rect x="20" y="98" width="46" height="46" rx="8" fill="#141210" stroke="url(#gg)" stroke-width="1.8"/>
+          <circle cx="43" cy="121" r="8" fill="url(#gg)"/>
+          <path d="M78 121h30" stroke="#C9A24A" stroke-width="1.6" stroke-linecap="round"/><path d="M104 116l6 5-6 5" stroke="#C9A24A" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#100F12" stroke="#C9A24A" stroke-width="1.2">
+            <rect x="126" y="40" width="34" height="34" rx="7"/><rect x="170" y="40" width="34" height="34" rx="7"/><rect x="214" y="40" width="34" height="34" rx="7"/><rect x="258" y="40" width="34" height="34" rx="7"/>
+            <rect x="126" y="84" width="34" height="34" rx="7"/><rect x="170" y="84" width="34" height="34" rx="7"/><rect x="214" y="84" width="34" height="34" rx="7"/><rect x="258" y="84" width="34" height="34" rx="7"/>
+            <rect x="126" y="128" width="34" height="34" rx="7"/><rect x="170" y="128" width="34" height="34" rx="7"/><rect x="214" y="128" width="34" height="34" rx="7"/><rect x="258" y="128" width="34" height="34" rx="7"/>
+          </g>
+          <g fill="#6E5520"><circle cx="143" cy="57" r="4"/><circle cx="187" cy="57" r="4"/><circle cx="231" cy="57" r="4"/><circle cx="275" cy="57" r="4"/><circle cx="143" cy="101" r="4"/><circle cx="187" cy="101" r="4"/><circle cx="231" cy="101" r="4"/><circle cx="275" cy="101" r="4"/><circle cx="143" cy="145" r="4"/><circle cx="187" cy="145" r="4"/><circle cx="231" cy="145" r="4"/><circle cx="275" cy="145" r="4"/></g>
+          <path d="M126 205h166" stroke="#2a2620" stroke-width="1"/>
+          <path d="M126 205 q40 -2 166 -4" stroke="url(#gg)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <text x="126" y="225" font-family="'JetBrains Mono',monospace" font-size="9" fill="#837C70">KOSTEN</text>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow" data-i18n="scale.eyebrow"></span>
+        <h2 style="font-size:clamp(28px,4vw,42px)"><span data-i18n="scale.title"></span></h2>
+        <p class="lead" data-i18n="scale.body"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY NOW -->
+  <section class="reveal statement">
+    <span class="eyebrow" style="justify-content:center; display:inline-flex" data-i18n="why.eyebrow"></span>
+    <h2><span class="gold" data-i18n="why.title"></span></h2>
+    <p class="lead" data-i18n="why.body"></p>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- NEXT STEP -->
+  <section class="reveal statement">
+    <span class="eyebrow" style="justify-content:center; display:inline-flex" data-i18n="next.eyebrow"></span>
+    <h2><span data-i18n="next.title"></span></h2>
+    <p class="lead" data-i18n="next.body"></p>
+    <p class="next-kicker" data-i18n="next.kicker"></p>
+  </section>
+
+</main>
+
+<footer>
+  <svg class="foot-mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#C9A24A" stroke-width="1.2"/><path d="M13 25c2.5-9 11.5-9 14 0" stroke="#DBB962" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="15" r="3" fill="#C9A24A"/></svg>
+  <p class="disc" data-i18n="footer.disc"></p>
+  <p class="small" data-i18n="footer.small"></p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const I18N = {
+  de: {
+    "nav.brand":"Der stille Verkäufer",
+    "nav.share":"Teilen",
+    "toast.copied":"Link kopiert",
+    "hero.badge":"Weltneuheit · KI für die Escort-Branche",
+    "hero.title":"Der stille Verkäufer",
+    "hero.sub":"Das erste KI-System, das einen ganzen Escort-Betrieb allein führt — rund um die Uhr, ohne eine einzige verpasste Anfrage.",
+    "hero.lead":"Ein künstlicher Mitarbeiter beantwortet jede Anfrage in Sekunden, verkauft das Angebot, bucht den Termin, informiert die Escort und zeigt uns live, was im Betrieb passiert — für alle Nummern gleichzeitig.",
+    "hero.cta":"So funktioniert es",
+    "hero.chip1":"<b>24/7</b>&nbsp;erreichbar",
+    "hero.chip2":"Antwort in <b>Sekunden</b>",
+    "hero.chip3":"<b>Volle</b>&nbsp;Kontrolle",
+    "vision.eyebrow":"Unser System",
+    "vision.title":"Was wir gemeinsam in der Hand haben",
+    "vision.body":"Das hier ist kein Tool von der Stange. Es ist unsere eigene Infrastruktur — die Technik, die unseren Escort-Betrieb auf eine Stufe hebt, die mit Menschen allein nicht erreichbar ist. Jede Anfrage wird zur Buchung, jeder Euro wird sichtbar, und der ganze Laden läuft wie ein Uhrwerk. Wir wachsen damit gemeinsam, kontrolliert und planbar.",
+    "problem.eyebrow":"Das Problem",
+    "problem.title":"Drei Löcher, durch die jeden Tag Geld verschwindet",
+    "problem.c1t":"Die Nacht gehört der Konkurrenz",
+    "problem.c1b":"Die besten Anfragen kommen zwischen 22 und 4 Uhr — genau dann, wenn der Mensch am Handy schläft oder im Termin ist. Jede Anfrage, die 40 Minuten wartet, ist beim Nächsten gelandet.",
+    "problem.c2t":"Der Chef ist blind",
+    "problem.c2b":"Wie viele Anfragen kamen wirklich rein? Wie viele wurden zu Buchungen? Was ging am Kunden vorbei? Am Monatsende steht eine Zahl da, die man glauben muss.",
+    "problem.c3t":"Kein System, nur Köpfe",
+    "problem.c3b":"Alles hängt an der Disziplin und der Laune von Menschen, die tippen. Wächst das Geschäft, wächst das Chaos — nicht der Gewinn.",
+    "problem.foot":"Die alte Antwort: mehr Leute, mehr Handys, mehr Kontrolle von Hand. Teuer, langsam, undicht.",
+    "answer.eyebrow":"Die Antwort",
+    "answer.title":"Warum es das so noch nicht gibt",
+    "answer.body":"Ein KI-Mitarbeiter übernimmt jede Nummer. Er kennt Profil, Leistungen, Preise, Verfügbarkeit und Tonfall jeder einzelnen Dame — und schreibt exakt so, wie sie schreiben würde. Der Kunde merkt keinen Unterschied: Antwort in Sekunden, Service wählbar, Preis sofort, Treffpunkt da. Der Termin steht, bevor er es sich anders überlegt.",
+    "answer.badge":"Es gibt Chat-Bots. Es gibt Buchungs-Apps. Aber kein System, das den kompletten Verkauf einer ganzen Escort- und Erotikbranche allein führt — mit eigener Persönlichkeit pro Nummer und gläserner Kontrolle obendrauf.",
+    "pillars.eyebrow":"Das Herz",
+    "pillars.title":"Kontrolle und Kommunikation",
+    "pillars.intro":"Alles andere ist Beiwerk. Zwei Merkmale machen dieses System unersetzbar: die vollständige Kontrolle über das, was wirklich passiert — und die perfekte Kommunikation, die nie schläft und nie einen Fehler macht.",
+    "ctrl.title":"Kontrolle",
+    "ctrl.b1":"<b>Ein Dashboard im Browser.</b> Alle Termine aller Nummern, nach Uhrzeit sortiert. Wer in Konversation ist, wer gebucht hat, wer im Termin ist.",
+    "ctrl.b3":"<b>Ehrliche Zahlen, nicht erzählte.</b> Anfragen, Buchungen, Quote und echter Umsatz pro Dame — automatisch, unbestechlich.",
+    "ctrl.b4":"<b>Nichts verschwindet.</b> Jede Konversation, jeder Termin, jeder Kunde steht in der Datenbank. Problem-Kunden landen auf einer schwarzen Liste.",
+    "ctrl.b5":"<b>Not-Aus jederzeit.</b> Ein Schalter, und der Mensch übernimmt wieder. Volle Kontrolle, kein Kontrollverlust an die Maschine.",
+    "sollist.label":"Der ehrliche Kassensturz",
+    "sollist.title":"Soll-Ist-Abgleich pro Termin",
+    "sollist.body":"Das System weiß, welcher Service zu welchem Preis gebucht wurde — sagen wir 200 €. Nach dem Termin bestätigt die Dame mit einem Tastendruck, ob es wirklich 200 € waren. Weicht es ab, hält das System fest, <b>warum</b>: Trinkgeld, Rabatt, Zusatzleistung, Kunde kürzer geblieben. So entsteht Termin für Termin ein wahres Bild vom tatsächlichen Umsatz — nicht das, was am Monatsende erzählt wird.",
+    "comm.title":"Kommunikation",
+    "comm.b1":"<b>Kein verlorener Kunde mehr.</b> Jede Anfrage, auch nachts um drei, bekommt in Sekunden eine Antwort im Stil genau der Dame, die angeschrieben wurde.",
+    "comm.b2":"<b>Verkauf ohne Fehler.</b> Kein vergessener Termin, keine Doppelbuchung, kein falscher Preis, kein vertrösteter Kunde. Sauber bis zur Buchung.",
+    "comm.b3":"<b>Immer im richtigen Ton.</b> Jede Nummer hat ihre eigene Persönlichkeit. Der Kunde redet scheinbar mit ihr, nicht mit einem System.",
+    "pillars.foot2":"Kontrolle und Kommunikation sind das Herz. Alles andere baut darauf auf.",
+    "ladies.eyebrow":"Für die Damen",
+    "ladies.title":"Voller Überblick, null Aufwand",
+    "ladies.b1":"<b>Eigener Kalender.</b> Sie trägt selbst ein, wann sie verfügbar ist und wann nicht — jederzeit vom Handy. Was sie sperrt, wird nie gebucht.",
+    "ladies.b2":"<b>Vorlauf ist eingebaut.</b> Sie legt fest, wie viel Zeit sie zwischen Anfrage und Termin braucht und wie viel Puffer zwischen zwei Terminen. Das System bucht nur, was in ihren Rhythmus passt.",
+    "ladies.b3":"<b>Der Rest läuft von allein.</b> Keine Anfrage beantworten, keinen Preis nennen, keinen Kunden vertrösten. Sie bekommt nur die fertige Buchung: Kunde, Zeit, Leistung, Treffpunkt.",
+    "ladies.foot":"Mehr Buchungen, weniger Tipperei — und die Kontrolle über die eigene Zeit bleibt vollständig bei ihr.",
+    "customer.eyebrow":"Für den Kunden",
+    "customer.title":"Auswahl und Preis in einem Fluss",
+    "customer.b1t":"Service direkt wählbar",
+    "customer.b1":"Die KI stellt das Angebot klar vor — der Kunde sucht im Chat aus, was er möchte.",
+    "customer.b2t":"Preis sofort und verbindlich",
+    "customer.b2":"Zu jeder Auswahl der Preis auf den Punkt — und die Grundlage für den späteren Kassensturz ist gelegt.",
+    "customer.b3t":"Bezahlung, wie gewohnt",
+    "customer.b3":"In der Regel bar vor Ort. Auf Wunsch zusätzlich ein diskreter Zahlungslink (neutraler Empfänger, ohne Konto für den Kunden). Eine Erleichterung, kein Muss.",
+    "flow.eyebrow":"So arbeitet es",
+    "flow.title":"Von der Anfrage zur bestätigten Buchung",
+    "flow.s1":"Kunde schreibt auf die WhatsApp-Nummer der Dame — wie immer, nichts Neues für ihn.",
+    "flow.s2":"Die KI verkauft: stellt das Angebot vor, lässt den Service wählen, nennt den Preis, bietet freie Slots aus ihrem Kalender.",
+    "flow.s3":"Der Termin wird gebucht — automatisch, ohne Doppelbuchung, mit Vorlauf. Die Dame bekommt sofort Bescheid.",
+    "flow.s4":"Nach dem Termin bestätigt die Dame den tatsächlichen Betrag — ein Tastendruck. Passt es? Wenn nein, warum? Die Kontroll-Schleife schließt sich.",
+    "flow.s5":"Der Chef sieht alles live im Dashboard — Termine, Status, echter Umsatz, ob jede Nummer online ist.",
+    "flow.foot":"Jede Nummer ist eine eigene Welt. Kein Vermischen, keine Verwechslung.",
+    "biz.eyebrow":"Der Vergleich",
+    "biz.title":"Menschen gegen System",
+    "biz.head1":"Klassisch (Menschen)",
+    "biz.head2":"Unser System",
+    "biz.r1a":"Reaktionszeit","biz.r1b":"Minuten bis Stunden","biz.r1c":"Sekunden",
+    "biz.r2a":"Verfügbarkeit","biz.r2b":"wenn jemand wach ist","biz.r2c":"24/7/365",
+    "biz.r3a":"Personalkosten","biz.r3b":"mehrere tausend € im Monat","biz.r3c":"ersetzt durch das System",
+    "biz.r4a":"Kontrolle für den Chef","biz.r4b":"Vertrauen & Bauchgefühl","biz.r4c":"gläsern, in Echtzeit",
+    "biz.r5a":"Was wirklich verdient wurde","biz.r5b":"erzählt, ungeprüft","biz.r5c":"Soll-Ist-Abgleich pro Termin",
+    "biz.r6a":"Zeit-Management der Damen","biz.r6b":"Zuruf, Zettel, Chaos","biz.r6c":"eigener Kalender, selbst gesteuert",
+    "biz.r7a":"Neue Nummer aufschalten","biz.r7b":"neuer Mensch, Wochen","biz.r7c":"30 Minuten Formular",
+    "biz.r8a":"Skalierung","biz.r8b":"unbezahlbar mit Personal","biz.r8c":"vervielfacht sich wie Software",
+    "scale.eyebrow":"Skalierung",
+    "scale.title":"Von 5 auf 50 — ohne neues Personal",
+    "scale.body":"Eine neue Dame = ein neues Profil, in 30 Minuten aufgeschaltet. Kein neuer Mitarbeiter, keine Einarbeitung. Das Modell ist kopierbar: Was für ein Team funktioniert, funktioniert für zehn Teams. Nicht eine bessere Escort-Agentur — die Infrastruktur, auf der die ganze Erotikbranche laufen kann.",
+    "why.eyebrow":"Timing",
+    "why.title":"Warum jetzt",
+    "why.body":"Die KI ist erst seit Kurzem gut genug, um einen echten, glaubwürdigen Verkaufsdialog zu führen — ununterscheidbar vom Menschen. Wer diese Infrastruktur jetzt besetzt, hält die Position, bevor es alle tun. In 24 Monaten ist das Standard. Heute ist es ein Vorsprung.",
+    "next.eyebrow":"Der Start",
+    "next.title":"In sieben Tagen live",
+    "next.body":"Wir starten mit einer Pilot-Nummer: eine Dame, ein Profil, ihr Kalender, eine Woche echter Betrieb — im Schatten-Modus, jede Antwort wird vor dem Senden freigegeben, bis die Quote sitzt. Dann schalten wir scharf und klonen auf den Rest.",
+    "next.kicker":"Nach einer Woche sehen wir im Echtbetrieb, dass es trägt — bevor ein einziger Euro in die Skalierung fließt.",
+    "footer.disc":"Diskretion, Datenschutz und die Doku-Pflichten nach dem Prostituiertenschutzgesetz sind von Anfang an mitgedacht — das System schafft hier Ordnung statt Mehrlast.",
+    "footer.small":"Vertraulich · Nur zur internen Vorstellung"
+  },
+  en: {
+    "nav.brand":"The Silent Closer",
+    "nav.share":"Share",
+    "toast.copied":"Link copied",
+    "hero.badge":"World First · AI for the Escort Industry",
+    "hero.title":"The Silent Closer",
+    "hero.sub":"The first AI system that runs an entire escort operation on its own — around the clock, without a single missed enquiry.",
+    "hero.lead":"An artificial employee answers every enquiry in seconds, sells the service, books the appointment, informs the escort and shows us live what's happening in the operation — across all numbers at once.",
+    "hero.cta":"See how it works",
+    "hero.chip1":"<b>24/7</b>&nbsp;available",
+    "hero.chip2":"Answers in <b>seconds</b>",
+    "hero.chip3":"<b>Full</b>&nbsp;control",
+    "vision.eyebrow":"Our System",
+    "vision.title":"What we hold in our hands together",
+    "vision.body":"This is no off-the-shelf tool. It's our own infrastructure — the technology that lifts our escort operation to a level unreachable with people alone. Every enquiry becomes a booking, every euro becomes visible, and the whole operation runs like clockwork. We grow with it together — controlled and predictable.",
+    "problem.eyebrow":"The Problem",
+    "problem.title":"Three holes that leak money every day",
+    "problem.c1t":"The night belongs to the competition",
+    "problem.c1b":"The best enquiries come between 10 pm and 4 am — exactly when the person on the phone is asleep or in a session. Every enquiry that waits 40 minutes has gone to someone else.",
+    "problem.c2t":"The boss is blind",
+    "problem.c2b":"How many enquiries really came in? How many became bookings? What slipped past? At month's end there's just a number you have to take on faith.",
+    "problem.c3t":"No system, just heads",
+    "problem.c3b":"Everything hangs on the discipline and mood of people typing. When the business grows, the chaos grows — not the profit.",
+    "problem.foot":"The old answer: more people, more phones, more manual control. Expensive, slow, leaky.",
+    "answer.eyebrow":"The Answer",
+    "answer.title":"Why nothing like this exists yet",
+    "answer.body":"An AI employee takes over every number. It knows the profile, services, prices, availability and tone of each individual lady — and writes exactly as she would. The customer notices no difference: an answer in seconds, service to choose, price on the spot, meeting point given. The appointment is set before he can change his mind.",
+    "answer.badge":"There are chat-bots. There are booking apps. But no system that runs the entire sales process of an escort operation on its own — with a distinct personality per number and transparent control on top.",
+    "pillars.eyebrow":"The Heart",
+    "pillars.title":"Control and Communication",
+    "pillars.intro":"Everything else is trimming. Two features make this system irreplaceable: total control over what really happens — and flawless communication that never sleeps and never makes a mistake.",
+    "ctrl.title":"Control",
+    "ctrl.b1":"<b>One dashboard in the browser.</b> All appointments across all numbers, sorted by time. Who's in a conversation, who has booked, who's in a session.",
+    "ctrl.b3":"<b>Honest numbers, not narrated ones.</b> Enquiries, bookings, conversion and real revenue per lady — automatic, incorruptible.",
+    "ctrl.b4":"<b>Nothing disappears.</b> Every conversation, appointment and customer is in the database. Problem customers land on a blacklist.",
+    "ctrl.b5":"<b>Emergency stop, any time.</b> One switch and a human takes over again. Full control, no loss of control to the machine.",
+    "sollist.label":"The honest reconciliation",
+    "sollist.title":"Target-vs-actual, per appointment",
+    "sollist.body":"The system knows which service was booked at which price — say €200. After the appointment the lady confirms with one tap whether it really was €200. If it differs, the system records <b>why</b>: tip, discount, extra service, customer stayed shorter. Appointment by appointment, a true picture of real revenue emerges — not the one told at month's end.",
+    "comm.title":"Communication",
+    "comm.b1":"<b>No lost customer, ever.</b> Every enquiry — even at 3 am — gets an answer in seconds, in the voice of the exact lady who was messaged.",
+    "comm.b2":"<b>Selling without mistakes.</b> No forgotten appointment, no double booking, no wrong price, no customer left hanging. Clean through to the booking.",
+    "comm.b3":"<b>Always the right tone.</b> Every number has its own personality. The customer seems to be talking to her, not to a system.",
+    "pillars.foot2":"Control and communication are the heart. Everything else builds on top.",
+    "ladies.eyebrow":"For the Ladies",
+    "ladies.title":"Full overview, zero effort",
+    "ladies.b1":"<b>Her own calendar.</b> She sets when she's available and when not — any time, from her phone. What she blocks is never booked.",
+    "ladies.b2":"<b>Lead time built in.</b> She sets how much time she needs between enquiry and appointment, and how much buffer between two sessions. The system books only what fits her rhythm.",
+    "ladies.b3":"<b>The rest runs by itself.</b> No enquiries to answer, no prices to quote, no customers to put off. She only receives the finished booking: customer, time, service, meeting point.",
+    "ladies.foot":"More bookings, less typing — and control over her own time stays fully with her.",
+    "customer.eyebrow":"For the Customer",
+    "customer.title":"Choice and price in one flow",
+    "customer.b1t":"Service directly selectable",
+    "customer.b1":"The AI presents the offer clearly — the customer chooses what he wants, right in the chat.",
+    "customer.b2t":"Price instant and binding",
+    "customer.b2":"A precise price for every choice — and the basis for the later reconciliation is set.",
+    "customer.b3t":"Payment, as usual",
+    "customer.b3":"Usually cash, on site. On request, a discreet payment link on top (neutral recipient, no account for the customer). A convenience, not a must.",
+    "flow.eyebrow":"How it works",
+    "flow.title":"From enquiry to confirmed booking",
+    "flow.s1":"Customer messages the lady's WhatsApp number — as always, nothing new for him.",
+    "flow.s2":"The AI sells: presents the offer, lets him choose the service, gives the price, offers free slots from her calendar.",
+    "flow.s3":"The appointment is booked — automatically, no double booking, with lead time. The lady is notified instantly.",
+    "flow.s4":"After the appointment the lady confirms the actual amount — one tap. Does it match? If not, why? The control loop closes.",
+    "flow.s5":"The boss sees everything live on the dashboard — appointments, status, real revenue, whether every number is online.",
+    "flow.foot":"Every number is its own world. No mixing, no mix-ups.",
+    "biz.eyebrow":"The Comparison",
+    "biz.title":"People vs. system",
+    "biz.head1":"Classic (people)",
+    "biz.head2":"Our system",
+    "biz.r1a":"Response time","biz.r1b":"minutes to hours","biz.r1c":"seconds",
+    "biz.r2a":"Availability","biz.r2b":"only when someone's awake","biz.r2c":"24/7/365",
+    "biz.r3a":"Staffing cost","biz.r3b":"several thousand € a month","biz.r3c":"replaced by the system",
+    "biz.r4a":"Control for the boss","biz.r4b":"trust & gut feeling","biz.r4c":"transparent, in real time",
+    "biz.r5a":"What's actually earned","biz.r5b":"told, unverified","biz.r5c":"target-vs-actual per appointment",
+    "biz.r6a":"The ladies' time management","biz.r6b":"shouts, notes, chaos","biz.r6c":"own calendar, self-managed",
+    "biz.r7a":"Adding a new number","biz.r7b":"new hire, weeks","biz.r7c":"a 30-minute form",
+    "biz.r8a":"Scaling","biz.r8b":"unaffordable with staff","biz.r8c":"multiplies like software",
+    "scale.eyebrow":"Scaling",
+    "scale.title":"From 5 to 50 — without new staff",
+    "scale.body":"A new lady = a new profile, live in 30 minutes. No new hire, no training. The model is copyable: what works for one team works for ten. Not a better escort agency — the infrastructure the whole adult industry can run on.",
+    "why.eyebrow":"Timing",
+    "why.title":"Why now",
+    "why.body":"AI has only recently become good enough to run a real, believable sales dialogue — indistinguishable from a human. Whoever takes this ground now holds the position before everyone else does. In 24 months it's standard. Today it's a head start.",
+    "next.eyebrow":"The Start",
+    "next.title":"Live in seven days",
+    "next.body":"We start with one pilot number: one lady, one profile, her calendar, a week of real operation — in shadow mode, every reply approved before it's sent, until the rate is right. Then we go live and clone to the rest.",
+    "next.kicker":"After one week we see it holds in real operation — before a single euro goes into scaling.",
+    "footer.disc":"Discretion, data protection and the documentation duties under the German Prostitute Protection Act are built in from the start — here the system creates order instead of extra burden.",
+    "footer.small":"Confidential · For internal presentation only"
+  },
+  ro: {
+    "nav.brand":"Vânzătorul Tăcut",
+    "nav.share":"Distribuie",
+    "toast.copied":"Link copiat",
+    "hero.badge":"Premieră Mondială · AI pentru Industria Escort",
+    "hero.title":"Vânzătorul Tăcut",
+    "hero.sub":"Primul sistem AI care conduce singur o întreagă agenție escort — non-stop, fără nicio solicitare pierdută.",
+    "hero.lead":"Un angajat artificial răspunde fiecărei solicitări în câteva secunde, vinde serviciul, rezervă programarea, informează escorta și ne arată în timp real ce se întâmplă în activitate — pe toate numerele simultan.",
+    "hero.cta":"Vezi cum funcționează",
+    "hero.chip1":"<b>24/7</b>&nbsp;disponibil",
+    "hero.chip2":"Răspuns în <b>secunde</b>",
+    "hero.chip3":"<b>Control</b>&nbsp;total",
+    "vision.eyebrow":"Sistemul Nostru",
+    "vision.title":"Ce avem împreună în mână",
+    "vision.body":"Acesta nu este un instrument de-a gata. Este propria noastră infrastructură — tehnologia care ridică agenția noastră escort la un nivel imposibil de atins doar cu oameni. Fiecare solicitare devine o rezervare, fiecare euro devine vizibil, iar întreaga activitate merge ca un ceas. Creștem împreună cu ea — controlat și previzibil.",
+    "problem.eyebrow":"Problema",
+    "problem.title":"Trei găuri prin care se scurg bani în fiecare zi",
+    "problem.c1t":"Noaptea aparține concurenței",
+    "problem.c1b":"Cele mai bune solicitări vin între ora 22 și 4 — exact când persoana de la telefon doarme sau e ocupată. Fiecare solicitare care așteaptă 40 de minute a ajuns la altcineva.",
+    "problem.c2t":"Șeful e orb",
+    "problem.c2b":"Câte solicitări au intrat cu adevărat? Câte au devenit rezervări? Ce a scăpat? La sfârșitul lunii rămâne doar o cifră pe care trebuie s-o crezi pe cuvânt.",
+    "problem.c3t":"Niciun sistem, doar oameni",
+    "problem.c3b":"Totul depinde de disciplina și dispoziția unor oameni care scriu. Când crește afacerea, crește haosul — nu profitul.",
+    "problem.foot":"Vechiul răspuns: mai mulți oameni, mai multe telefoane, mai mult control manual. Scump, lent, cu scurgeri.",
+    "answer.eyebrow":"Răspunsul",
+    "answer.title":"De ce nu există încă așa ceva",
+    "answer.body":"Un angajat AI preia fiecare număr. Cunoaște profilul, serviciile, prețurile, disponibilitatea și tonul fiecărei doamne în parte — și scrie exact așa cum ar scrie ea. Clientul nu observă nicio diferență: răspuns în secunde, serviciu de ales, preț pe loc, loc de întâlnire oferit. Programarea e stabilită înainte să se răzgândească.",
+    "answer.badge":"Există chat-boți. Există aplicații de rezervare. Dar niciun sistem care să conducă singur întregul proces de vânzare al unei agenții escort — cu o personalitate distinctă per număr și control transparent deasupra.",
+    "pillars.eyebrow":"Inima",
+    "pillars.title":"Control și Comunicare",
+    "pillars.intro":"Restul sunt detalii. Două caracteristici fac acest sistem de neînlocuit: controlul total asupra a ceea ce se întâmplă cu adevărat — și comunicarea perfectă, care nu doarme niciodată și nu greșește niciodată.",
+    "ctrl.title":"Control",
+    "ctrl.b1":"<b>Un panou în browser.</b> Toate programările de pe toate numerele, ordonate după oră. Cine e în conversație, cine a rezervat, cine e într-o întâlnire.",
+    "ctrl.b3":"<b>Cifre oneste, nu povestite.</b> Solicitări, rezervări, rată și venit real per doamnă — automat, incoruptibil.",
+    "ctrl.b4":"<b>Nimic nu dispare.</b> Fiecare conversație, programare și client este în baza de date. Clienții problemă ajung pe o listă neagră.",
+    "ctrl.b5":"<b>Oprire de urgență, oricând.</b> Un comutator și omul preia din nou. Control total, fără pierderea controlului în fața mașinii.",
+    "sollist.label":"Verificarea onestă a casei",
+    "sollist.title":"Comparație plan-realizat, per programare",
+    "sollist.body":"Sistemul știe ce serviciu a fost rezervat la ce preț — să zicem 200 €. După programare, doamna confirmă cu o singură apăsare dacă au fost într-adevăr 200 €. Dacă diferă, sistemul notează <b>de ce</b>: bacșiș, reducere, serviciu suplimentar, clientul a stat mai puțin. Programare cu programare, se conturează o imagine reală a venitului — nu cea povestită la sfârșit de lună.",
+    "comm.title":"Comunicare",
+    "comm.b1":"<b>Niciun client pierdut.</b> Fiecare solicitare — chiar și la 3 dimineața — primește un răspuns în secunde, în stilul exact al doamnei căreia i s-a scris.",
+    "comm.b2":"<b>Vânzare fără greșeli.</b> Nicio programare uitată, nicio dublă rezervare, niciun preț greșit, niciun client lăsat în așteptare. Curat până la rezervare.",
+    "comm.b3":"<b>Mereu tonul potrivit.</b> Fiecare număr are propria personalitate. Clientul pare că vorbește cu ea, nu cu un sistem.",
+    "pillars.foot2":"Controlul și comunicarea sunt inima. Restul se construiește pe ele.",
+    "ladies.eyebrow":"Pentru Doamne",
+    "ladies.title":"Vedere de ansamblu, zero efort",
+    "ladies.b1":"<b>Calendar propriu.</b> Ea stabilește când e disponibilă și când nu — oricând, de pe telefon. Ce blochează nu se rezervă niciodată.",
+    "ladies.b2":"<b>Timp de pregătire inclus.</b> Ea stabilește cât timp îi trebuie între solicitare și programare și cât spațiu între două întâlniri. Sistemul rezervă doar ce se potrivește ritmului ei.",
+    "ladies.b3":"<b>Restul merge de la sine.</b> Nicio solicitare de răspuns, niciun preț de spus, niciun client de amânat. Primește doar rezervarea finalizată: client, oră, serviciu, loc de întâlnire.",
+    "ladies.foot":"Mai multe rezervări, mai puțin scris — iar controlul asupra propriului timp rămâne în întregime la ea.",
+    "customer.eyebrow":"Pentru Client",
+    "customer.title":"Alegere și preț într-un singur flux",
+    "customer.b1t":"Serviciu selectabil direct",
+    "customer.b1":"AI-ul prezintă clar oferta — clientul alege ce dorește, direct în chat.",
+    "customer.b2t":"Preț instant și ferm",
+    "customer.b2":"Un preț exact pentru fiecare alegere — și baza pentru verificarea ulterioară e pusă.",
+    "customer.b3t":"Plata, ca de obicei",
+    "customer.b3":"De obicei cash, la fața locului. La cerere, în plus un link de plată discret (destinatar neutru, fără cont pentru client). O ușurare, nu o obligație.",
+    "flow.eyebrow":"Cum funcționează",
+    "flow.title":"De la solicitare la rezervare confirmată",
+    "flow.s1":"Clientul scrie pe numărul de WhatsApp al doamnei — ca întotdeauna, nimic nou pentru el.",
+    "flow.s2":"AI-ul vinde: prezintă oferta, îl lasă să aleagă serviciul, spune prețul, oferă intervale libere din calendarul ei.",
+    "flow.s3":"Programarea e rezervată — automat, fără dublă rezervare, cu timp de pregătire. Doamna e anunțată imediat.",
+    "flow.s4":"După programare, doamna confirmă suma reală — o apăsare. Se potrivește? Dacă nu, de ce? Bucla de control se închide.",
+    "flow.s5":"Șeful vede totul în timp real pe panou — programări, status, venit real, dacă fiecare număr e online.",
+    "flow.foot":"Fiecare număr e o lume proprie. Fără amestec, fără confuzii.",
+    "biz.eyebrow":"Comparația",
+    "biz.title":"Oameni vs. sistem",
+    "biz.head1":"Clasic (oameni)",
+    "biz.head2":"Sistemul nostru",
+    "biz.r1a":"Timp de răspuns","biz.r1b":"minute până la ore","biz.r1c":"secunde",
+    "biz.r2a":"Disponibilitate","biz.r2b":"doar când e cineva treaz","biz.r2c":"24/7/365",
+    "biz.r3a":"Costuri de personal","biz.r3b":"câteva mii de € pe lună","biz.r3c":"înlocuite de sistem",
+    "biz.r4a":"Control pentru șef","biz.r4b":"încredere & intuiție","biz.r4c":"transparent, în timp real",
+    "biz.r5a":"Cât se câștigă cu adevărat","biz.r5b":"povestit, neverificat","biz.r5c":"comparație plan-realizat per programare",
+    "biz.r6a":"Gestionarea timpului doamnelor","biz.r6b":"strigăte, bilețele, haos","biz.r6c":"calendar propriu, gestionat singure",
+    "biz.r7a":"Adăugarea unui număr nou","biz.r7b":"angajat nou, săptămâni","biz.r7c":"un formular de 30 de minute",
+    "biz.r8a":"Scalare","biz.r8b":"imposibil cu personal","biz.r8c":"se multiplică precum software-ul",
+    "scale.eyebrow":"Scalare",
+    "scale.title":"De la 5 la 50 — fără personal nou",
+    "scale.body":"O doamnă nouă = un profil nou, activ în 30 de minute. Niciun angajat nou, nicio instruire. Modelul se poate copia: ce funcționează pentru o echipă funcționează pentru zece. Nu o agenție escort mai bună — infrastructura pe care poate funcționa toată industria erotică.",
+    "why.eyebrow":"Momentul",
+    "why.title":"De ce acum",
+    "why.body":"AI-ul a devenit abia recent suficient de bun pentru a purta un dialog de vânzare real și credibil — imposibil de distins de un om. Cine ocupă acest teren acum deține poziția înainte s-o facă toți. În 24 de luni va fi standard. Azi e un avans.",
+    "next.eyebrow":"Startul",
+    "next.title":"Live în șapte zile",
+    "next.body":"Începem cu un număr pilot: o doamnă, un profil, calendarul ei, o săptămână de funcționare reală — în mod umbră, fiecare răspuns aprobat înainte de trimitere, până când rata e bună. Apoi pornim la propriu și clonăm pe restul.",
+    "next.kicker":"După o săptămână vedem că funcționează în condiții reale — înainte ca un singur euro să meargă în scalare.",
+    "footer.disc":"Discreția, protecția datelor și obligațiile de documentare conform legii germane privind protecția lucrătorilor sexuali sunt gândite de la început — aici sistemul creează ordine în loc de povară suplimentară.",
+    "footer.small":"Confidențial · Doar pentru prezentare internă"
+  }
+};
+
+function setLang(lang){
+  if(!I18N[lang]) lang='de';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = I18N[lang][el.dataset.i18n];
+    if(v!==undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.dataset.lang===lang));
+  try{ localStorage.setItem('vsl_lang', lang); }catch(e){}
+}
+
+document.querySelectorAll('.lang-btn').forEach(b=>{
+  b.addEventListener('click', ()=> setLang(b.dataset.lang));
+});
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+// Scroll progress
+const prog = document.getElementById('progress');
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (h>0 ? (window.scrollY/h*100) : 0) + '%';
+});
+
+// Share
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+async function doShare(){
+  const data={title:document.title, text:document.querySelector('[data-i18n="hero.sub"]').textContent, url:location.href};
+  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+  else if(navigator.clipboard){ try{ await navigator.clipboard.writeText(location.href); toast(I18N[document.documentElement.lang]['toast.copied']||'Link kopiert'); }catch(e){} }
+}
+
+// Init language
+let start='de';
+try{ start = localStorage.getItem('vsl_lang') || (navigator.language||'de').slice(0,2); }catch(e){}
+if(!I18N[start]) start='de';
+setLang(start);
+</script>
+</body>
+</html>
